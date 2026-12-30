@@ -1,0 +1,28 @@
+
+# Private database credentials
+db.php
+
+# Private uploads and documents
+uploads/
+
+# Backup files
+backup/
+admin - Copy.html
+
+# Sensitive administration scripts
+change-warden-password.php
+
+# PHP configuration information
+info.php
+
+# Local environment files
+.env
+
+# Database backups (upload a sanitized copy separately)
+*.sql
+
+# Logs
+*.log
+
+# IDE settings
+.vscode/

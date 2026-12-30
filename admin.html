@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Oakwood Boarding Institute</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .admin-container {
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 30px;
+        }
+
+        .admin-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .admin-heading h1 {
+            color: #172b4d;
+        }
+
+        .records-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            background: white;
+        }
+
+        .records-table th,
+        .records-table td {
+            border: 1px solid #ddd;
+            padding: 13px;
+            text-align: left;
+        }
+
+        .records-table th {
+            background: #172b4d;
+            color: white;
+        }
+
+        .records-table tr:nth-child(even) {
+            background: #f5f2eb;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #666;
+        }
+
+        .admin-note {
+            margin-top: 20px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #172b4d;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="index.html" class="brand">
+        <span class="brand-mark">O</span>
+        <span>Oakwood Boarding Institute</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="admission.html">Admissions</a>
+    </nav>
+</header>
+
+<main class="admin-container">
+
+    <section class="admin-heading">
+        <h1>Warden Administration Dashboard</h1>
+        <p>Admission Records Management</p>
+    </section>
+
+    <section>
+        <h2>Saved Student Admissions</h2>
+
+        <div class="table-wrapper">
+            <table class="records-table">
+                <thead>
+                    <tr>
+                        <th>Roll Number</th>
+                        <th>Student Name</th>
+                        <th>Class</th>
+                        <th>Parent Email</th>
+                        <th>Hostel</th>
+                        <th>Total Fee</th>
+                    </tr>
+                </thead>
+
+                <tbody id="adminRecordsBody">
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            Loading admission records...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="admin-note">
+            This page currently demonstrates browser-based record retrieval.
+            Proper Warden authentication and access protection will be
+            implemented in a later lab.
+        </p>
+    </section>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-bottom">
+        <p>© 2026 Oakwood Boarding Institute. All Rights Reserved.
+        Developed by Uswa Sohail</p>
+    </div>
+</footer>
+
+<script>
+    const recordsBody = document.getElementById("adminRecordsBody");
+
+    const admissions = JSON.parse(
+        localStorage.getItem("oakwoodAdmissions") || "[]"
+    );
+
+    recordsBody.innerHTML = "";
+
+    if (admissions.length === 0) {
+        recordsBody.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-message">
+                    No admission records found.
+                </td>
+            </tr>
+        `;
+    } else {
+        admissions.forEach(function(student) {
+            const row = document.createElement("tr");
+
+            const values = [
+                student.rollNo,
+                student.studentName,
+                student.studentClass,
+                student.parentEmail,
+                student.hostel,
+                "Rs. " + student.totalFee.toLocaleString()
+            ];
+
+            values.forEach(function(value) {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            recordsBody.appendChild(row);
+        });
+    }
+</script>
+
+</body>
+</html>

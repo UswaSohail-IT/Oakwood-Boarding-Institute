@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions | Oakwood Boarding Institute</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- SHOW PASSWORD CHECKBOX STYLING -->
+    <style>
+        .show-password {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 8px !important;
+            margin: 10px 0 20px !important;
+            width: 100%;
+        }
+
+        .admission-form .show-password input[type="checkbox"] {
+            display: inline-block !important;
+            width: 16px !important;
+            height: 16px !important;
+            min-width: 16px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            flex: 0 0 16px !important;
+            cursor: pointer;
+        }
+
+        .admission-form .show-password label {
+            display: inline-block !important;
+            width: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            cursor: pointer;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a href="index.html" class="brand">
+        <span class="brand-mark">O</span>
+        <span>
+            <strong>OAKWOOD</strong>
+            <small>BOARDING INSTITUTE</small>
+        </span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Life</a>
+        <a class="active" href="admission.html">Admissions</a>
+        <a class="nav-button" href="#application">Apply Now</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero admission-hero">
+        <div>
+            <span class="eyebrow">ADMISSIONS AT OAKWOOD</span>
+            <h1>Begin Your Journey<br>With Us.</h1>
+            <p>We look forward to welcoming you to our learning community.</p>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro-section">
+        <span class="eyebrow">JOIN OUR COMMUNITY</span>
+        <h2>A New Opportunity to Grow</h2>
+        <p class="section-description">
+            Oakwood Boarding Institute welcomes applications from
+            students seeking a supportive academic and residential
+            environment. Complete the application form below to
+            express your interest in admission.
+        </p>
+    </section>
+
+    <!-- ADMISSION REQUIREMENTS -->
+    <section class="requirements-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">BEFORE YOU APPLY</span>
+                <h2>Admission Requirements</h2>
+            </div>
+        </div>
+
+        <div class="requirements-grid">
+            <div class="requirement-item">
+                <span>01</span>
+                <p>Completed admission application form</p>
+            </div>
+
+            <div class="requirement-item">
+                <span>02</span>
+                <p>Previous academic records</p>
+            </div>
+
+            <div class="requirement-item">
+                <span>03</span>
+                <p>Birth certificate and recent photographs</p>
+            </div>
+
+            <div class="requirement-item">
+                <span>04</span>
+                <p>Parent or guardian contact information</p>
+            </div>
+
+            <div class="requirement-item">
+                <span>05</span>
+                <p>Relevant medical information</p>
+            </div>
+        </div>
+
+        <p class="small-note">
+            These are the institute's illustrative admission requirements
+            for this project demonstration.
+        </p>
+    </section>
+
+    <!-- ADMISSION APPLICATION -->
+    <section class="application-section" id="application">
+
+        <div class="application-heading">
+            <span class="eyebrow">APPLICATION FORM</span>
+            <h2>Student Admission Application</h2>
+            <p>Please provide accurate information in the fields below.</p>
+        </div>
+
+        <!-- FORM CONNECTED TO PHP -->
+        <form class="admission-form"
+              id="admissionForm"
+              action="admission.php"
+              method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="rollNo">Student Roll Number</label>
+                    <input type="text"
+                           id="rollNo"
+                           name="rollNo"
+                           placeholder="OAK-2023-001"
+                           pattern="OAK-[0-9]{4}-[0-9]{3}"
+                           title="Format: OAK-2023-001"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentName">Student Full Name</label>
+                    <input type="text"
+                           id="studentName"
+                           name="studentName"
+                           placeholder="Enter student's full name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Student Age</label>
+                    <input type="number"
+                           id="age"
+                           name="age"
+                           min="8"
+                           max="18"
+                           placeholder="Age between 8 and 18"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="class">Class Applying For</label>
+                    <select id="class" name="class" required>
+                        <option value="">Select a class</option>
+                        <option value="5">5th Class</option>
+                        <option value="6">6th Class</option>
+                        <option value="7">7th Class</option>
+                        <option value="8">8th Class</option>
+                        <option value="9">9th Class</option>
+                        <option value="10">10th Class</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="previousSchool">Previous School</label>
+                    <input type="text"
+                           id="previousSchool"
+                           name="previousSchool"
+                           placeholder="Enter previous school name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="parentName">Parent / Guardian Name</label>
+                    <input type="text"
+                           id="parentName"
+                           name="parentName"
+                           placeholder="Enter parent or guardian name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="parentEmail">Parent Email Address</label>
+                    <input type="email"
+                           id="parentEmail"
+                           name="parentEmail"
+                           placeholder="example@email.com"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Parent Phone Number</label>
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="03XXXXXXXXX"
+                           pattern="03[0-9]{9}"
+                           title="Enter an 11-digit Pakistani mobile number starting with 03"
+                           required>
+                </div>
+
+            </div>
+
+            <!-- HOSTEL SELECTION -->
+            <div class="form-group">
+
+                <label>Hostel Preference</label>
+
+                <div class="choice-group">
+
+                    <label class="choice-option">
+                        <input type="radio"
+                               name="hostel"
+                               value="Cedar Hostel"
+                               required>
+                        Cedar Hostel
+                    </label>
+
+                    <label class="choice-option">
+                        <input type="radio"
+                               name="hostel"
+                               value="Pine Hostel">
+                        Pine Hostel
+                    </label>
+
+                    <label class="choice-option">
+                        <input type="radio"
+                               name="hostel"
+                               value="Maple Hostel">
+                        Maple Hostel
+                    </label>
+
+                </div>
+
+                <p id="roomAvailability"
+                   style="margin-top:12px; color:#96743a; font-weight:600;"
+                   aria-live="polite">
+                    Select a hostel to check room availability.
+                </p>
+
+            </div>
+
+            <!-- MEDICAL HISTORY -->
+            <div class="form-group">
+                <label for="medicalHistory">Medical History</label>
+
+                <textarea id="medicalHistory"
+                          name="medicalHistory"
+                          rows="4"
+                          placeholder="Mention any medical conditions or write None"
+                          required></textarea>
+            </div>
+
+            <!-- MOTIVATION -->
+            <div class="form-group">
+
+                <label for="motivation">
+                    Why do you want to join Oakwood?
+                </label>
+
+                <textarea id="motivation"
+                          name="motivation"
+                          rows="4"
+                          maxlength="200"
+                          placeholder="Write your answer here (maximum 200 characters)"
+                          required></textarea>
+
+                <p id="charCounter"
+                   style="margin-top:8px; color:#96743a;"
+                   aria-live="polite">
+                    0 / 200 characters
+                </p>
+
+            </div>
+
+            <!-- STUDENT PASSWORD -->
+            <div class="form-group">
+
+                <label for="password">Create Student Password</label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Create student's password"
+                       minlength="8"
+                       required>
+
+                <small>Password should be at least 8 characters long.</small>
+
+                <div class="show-password">
+                    <input type="checkbox"
+                           id="showStudentPassword"
+                           onchange="togglePassword('password', this)">
+
+                    <label for="showStudentPassword">Show Password</label>
+                </div>
+
+            </div>
+
+            <!-- PARENT PASSWORD -->
+            <div class="form-group">
+
+                <label for="parentPassword">Create Parent Password</label>
+
+                <input type="password"
+                       id="parentPassword"
+                       name="parentPassword"
+                       placeholder="Create parent's password"
+                       minlength="8"
+                       required>
+
+                <small>Password should be at least 8 characters long.</small>
+
+                <div class="show-password">
+                    <input type="checkbox"
+                           id="showParentPassword"
+                           onchange="togglePassword('parentPassword', this)">
+
+                    <label for="showParentPassword">Show Password</label>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-button form-button">
+                Save Admission
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- FEE CALCULATOR -->
+    <section class="intro-section" id="feeCalculator">
+
+        <span class="eyebrow">STUDENT FINANCES</span>
+        <h2>Admission Fee Calculator</h2>
+
+        <p class="section-description">
+            Calculate the estimated fees according to the selected
+            class and hostel.
+        </p>
+
+        <button type="button"
+                id="calculateFeeButton"
+                class="primary-button">
+            Calculate Fees
+        </button>
+
+        <div id="feeResult"
+             aria-live="polite"
+             style="margin-top:25px;">
+        </div>
+
+    </section>
+
+    <!-- TODAY'S MESS MENU -->
+    <section class="intro-section">
+
+        <span class="eyebrow">STUDENT DINING</span>
+        <h2>Today's Mess Menu</h2>
+
+        <p class="section-description">
+            Check the meals planned for today at Oakwood.
+        </p>
+
+        <button type="button"
+                id="messMenuButton"
+                class="primary-button">
+            View Today's Menu
+        </button>
+
+        <div id="messMenuDisplay"
+             style="margin-top:25px;"
+             aria-live="polite">
+        </div>
+
+    </section>
+
+    <!-- CAMPUS MEDIA -->
+    <section class="media-section">
+
+        <div class="media-content">
+            <span class="eyebrow">EXPLORE OUR SURROUNDINGS</span>
+            <h2>A Beautiful Setting for Learning</h2>
+
+            <p>
+                Located in Murree, Oakwood offers students a residential
+                setting surrounded by the natural beauty of the hills.
+            </p>
+        </div>
+
+        <div class="media-grid">
+
+            <div class="media-box">
+                <h3>Campus Video</h3>
+
+                <video controls
+                       width="100%"
+                       preload="metadata"
+                       poster="images/about-campus.png">
+
+                    <source src="videos/campus-tour.mp4"
+                            type="video/mp4">
+
+                    Your browser does not support video playback.
+
+                </video>
+            </div>
+
+            <div class="media-box">
+                <h3>Our Location</h3>
+
+                <iframe
+                    src="https://maps.google.com/maps?q=Murree%2C%20Pakistan&output=embed"
+                    width="100%"
+                    height="280"
+                    style="border:0;"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+    <div class="footer-main">
+
+        <a href="index.html" class="brand footer-brand">
+
+            <span class="brand-mark">O</span>
+
+            <span>
+                <strong>OAKWOOD</strong>
+                <small>BOARDING INSTITUTE</small>
+            </span>
+
+        </a>
+
+        <p>Home Away From Home</p>
+        <p>Murree, Pakistan</p>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Oakwood Boarding Institute. All Rights Reserved.</p>
+        <p>Developed by Uswa Sohail</p>
+    </div>
+
+</footer>
+
+<!-- SHOW PASSWORD FUNCTION -->
+<script>
+function togglePassword(inputId, checkbox) {
+    const passwordField = document.getElementById(inputId);
+
+    if (passwordField) {
+        passwordField.type = checkbox.checked ? "text" : "password";
+    }
+}
+</script>
+
+<!-- EXISTING JAVASCRIPT -->
+<script src="js/script.js"></script>
+
+</body>
+</html>

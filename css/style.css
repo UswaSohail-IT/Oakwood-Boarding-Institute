@@ -1,0 +1,962 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* =========================
+   1. GLOBAL STYLES
+========================= */
+
+:root {
+    --navy: #14283d;
+    --navy-light: #203b54;
+    --gold: #b79a67;
+    --gold-light: #d9c59e;
+    --ivory: #f7f5ef;
+    --white: #ffffff;
+    --text: #41464b;
+    --muted: #777d82;
+    --border: #e8e4dc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+a {
+    text-decoration: none;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   2. HEADER AND NAVIGATION
+========================= */
+
+.site-header {
+    min-height: 90px;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 7%;
+    gap: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--navy);
+}
+
+.brand-mark {
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+}
+
+.brand strong {
+    display: block;
+    font-size: 18px;
+    letter-spacing: 3px;
+    line-height: 1.3;
+}
+
+.brand small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--muted);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.main-nav a {
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--gold);
+}
+
+.main-nav .nav-button {
+    background: var(--navy);
+    color: white;
+    padding: 12px 22px;
+    transition: 0.3s;
+}
+
+.main-nav .nav-button:hover {
+    background: var(--gold);
+    color: white;
+}
+
+/* =========================
+   3. HOMEPAGE HERO
+========================= */
+
+.hero {
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(12, 30, 47, 0.88),
+            rgba(12, 30, 47, 0.35)
+        ),
+        url('https://www.englischeinternate.com/assets/img/resized/school-detail-card--desktop/Gresham%27s%20HERO.jpg')
+        center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
+    color: white;
+}
+
+.hero h1,
+.page-hero h1 {
+    font-size: clamp(40px, 5vw, 66px);
+    line-height: 1.15;
+    margin-bottom: 22px;
+}
+
+.hero p,
+.page-hero p {
+    max-width: 540px;
+    color: #e8e8e8;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   4. BUTTONS
+========================= */
+
+.primary-button {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    border: 1px solid var(--gold);
+    padding: 13px 25px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary-button:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+.text-link {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.text-link:hover {
+    color: var(--navy);
+}
+
+/* =========================
+   5. GENERAL SECTIONS
+========================= */
+
+.intro-section {
+    max-width: 780px;
+    margin: auto;
+    padding: 90px 25px;
+    text-align: center;
+}
+
+.intro-section h2,
+.section-heading h2,
+.routine-section h2,
+.room-content h2,
+.about-text h2,
+.media-content h2 {
+    color: var(--navy);
+    font-size: clamp(30px, 3.5vw, 42px);
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    max-width: 700px;
+    margin: 15px auto 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.hostel-section,
+.menu-section,
+.facilities-section,
+.requirements-section,
+.media-section {
+    padding: 70px 7%;
+}
+
+.hostel-section,
+.facilities-section,
+.requirements-section {
+    background: var(--white);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+/* =========================
+   6. HOSTEL CARDS
+========================= */
+
+.hostel-container {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.hostel-card {
+    flex: 1 1 260px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.hostel-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(20, 40, 61, 0.09);
+}
+
+.hostel-card img {
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 25px;
+}
+
+.card-number {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.hostel-card h3 {
+    color: var(--navy);
+    font-size: 24px;
+    margin: 8px 0;
+}
+
+.hostel-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* =========================
+   7. ROOM SECTION
+========================= */
+
+.room-section,
+.about-feature {
+    display: flex;
+    align-items: center;
+    gap: 7%;
+    padding: 85px 9%;
+}
+
+.room-image,
+.about-image {
+    flex: 1 1 50%;
+    min-width: 0;
+}
+
+.room-image img,
+.about-image img {
+    height: 380px;
+    object-fit: cover;
+}
+
+.room-content,
+.about-text {
+    flex: 1 1 45%;
+}
+
+.room-content p,
+.about-text p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.feature-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.feature-list li {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--navy);
+    font-size: 13px;
+}
+
+.feature-list li::before {
+    content: "✓";
+    color: var(--gold);
+    margin-right: 12px;
+}
+
+/* =========================
+   8. WEEKLY MENU GRID
+========================= */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.menu-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 23px 18px;
+    transition: 0.3s;
+}
+
+.menu-card:hover {
+    border-color: var(--gold);
+}
+
+.menu-card h3 {
+    color: var(--gold);
+    font-size: 21px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.menu-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 13px;
+}
+
+.menu-card strong {
+    display: block;
+    color: var(--navy);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+}
+
+/* =========================
+   9. DAILY ROUTINE
+========================= */
+
+.routine-section {
+    display: flex;
+    gap: 60px;
+    padding: 80px 9%;
+    background: #eeeae0;
+}
+
+.routine-content {
+    flex: 1;
+}
+
+.routine-content p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.routine-list {
+    flex: 1;
+}
+
+.routine-list div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid #d8d1c4;
+    font-size: 13px;
+}
+
+.routine-list span {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.routine-list strong {
+    color: var(--navy);
+}
+
+/* =========================
+   10. ADMISSION BANNER
+========================= */
+
+.admission-banner {
+    text-align: center;
+    padding: 85px 25px;
+    background: var(--navy);
+    color: white;
+}
+
+.admission-banner h2 {
+    font-size: clamp(29px, 4vw, 42px);
+    margin-bottom: 15px;
+}
+
+.admission-banner p {
+    color: #d7dce0;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   11. INNER PAGE HERO
+========================= */
+
+.page-hero {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    padding: 65px 9%;
+    color: white;
+    background-position: center;
+    background-size: cover;
+}
+
+.about-hero {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(12, 30, 47, 0.88),
+            rgba(12, 30, 47, 0.30)
+        ),
+        url('https://www.goodschoolsguide.co.uk/img/paths/media/photos/103625/103625-17367614754.jpg/53dff9888dd2d9bf444240ecd882fa1b.jpg');
+}
+
+.admission-hero {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(12, 30, 47, 0.88),
+            rgba(12, 30, 47, 0.30)
+        ),
+        url('https://www.englischeinternate.com/assets/img/resized/school-detail-card--desktop/Gresham%27s%20HERO.jpg');
+}
+
+.page-hero > div {
+    max-width: 650px;
+}
+
+.about-feature {
+    background: var(--ivory);
+}
+
+.reverse-feature {
+    background: var(--white);
+}
+
+/* =========================
+   12. FACILITIES
+========================= */
+
+.centered-heading {
+    display: block;
+    text-align: center;
+}
+
+.facility-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.facility-card {
+    padding: 30px;
+    border: 1px solid var(--border);
+    background: var(--ivory);
+    transition: 0.3s;
+}
+
+.facility-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.facility-icon {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.facility-card h3 {
+    color: var(--navy);
+    font-size: 22px;
+    margin: 15px 0 10px;
+}
+
+.facility-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* =========================
+   13. MISSION
+========================= */
+
+.mission-section {
+    padding: 90px 25px;
+    text-align: center;
+    background: #eeeae0;
+}
+
+.mission-section h2 {
+    color: var(--navy);
+    font-size: clamp(30px, 4vw, 43px);
+    margin-bottom: 20px;
+}
+
+.mission-section p {
+    max-width: 680px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================
+   14. ADMISSION REQUIREMENTS
+========================= */
+
+.requirements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.requirement-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    border: 1px solid var(--border);
+}
+
+.requirement-item span {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.requirement-item p {
+    color: var(--navy);
+    font-size: 13px;
+    margin: 0;
+}
+
+.small-note {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+/* =========================
+   15. ADMISSION FORM
+========================= */
+
+.application-section {
+    padding: 80px 9%;
+    background: var(--ivory);
+}
+
+.application-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.application-heading h2 {
+    color: var(--navy);
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.application-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.admission-form {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px;
+    background: var(--white);
+    border: 1px solid var(--border);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    background: #fcfbf8;
+    border: 1px solid #dedbd3;
+    border-radius: 0;
+    outline: none;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.choice-group {
+    display: flex;
+    gap: 25px;
+    padding: 12px 0;
+}
+
+.choice-option {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500 !important;
+}
+
+.choice-option input {
+    width: auto;
+    accent-color: var(--gold);
+}
+
+.form-button {
+    border-radius: 0;
+}
+
+/* =========================
+   16. VIDEO AND MAP
+========================= */
+
+.media-section {
+    background: var(--white);
+}
+
+.media-content {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.media-content p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.media-box {
+    padding: 22px;
+    border: 1px solid var(--border);
+    background: var(--ivory);
+}
+
+.media-box h3 {
+    color: var(--navy);
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.media-box video,
+.media-box iframe {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+}
+
+/* =========================
+   17. FOOTER
+========================= */
+
+.site-footer {
+    background: #102338;
+    color: white;
+}
+
+.footer-main {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.footer-brand {
+    display: inline-flex;
+    color: white;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.footer-brand small {
+    color: #d4d8dc;
+}
+
+.footer-main p {
+    color: #d4d8dc;
+    font-size: 12px;
+    margin: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.13);
+    padding: 17px 15px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 400;
+    margin: 3px;
+}
+
+/* =========================
+   18. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 950px) {
+
+    .site-header {
+        padding: 15px 4%;
+    }
+
+    .main-nav {
+        gap: 15px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .facility-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .room-section,
+    .about-feature {
+        padding: 65px 6%;
+        gap: 35px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .site-header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 470px;
+        padding: 55px 7%;
+    }
+
+    .page-hero {
+        min-height: 340px;
+        padding: 45px 7%;
+    }
+
+    .intro-section {
+        padding: 60px 22px;
+    }
+
+    .hostel-section,
+    .menu-section,
+    .facilities-section,
+    .requirements-section,
+    .media-section {
+        padding: 55px 6%;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hostel-container {
+        flex-direction: column;
+    }
+
+    .room-section,
+    .about-feature,
+    .routine-section {
+        flex-direction: column;
+        padding: 55px 7%;
+    }
+
+    .room-image img,
+    .about-image img {
+        height: 260px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .facility-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .requirements-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid,
+    .media-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admission-form {
+        padding: 25px 18px;
+    }
+
+    .application-section {
+        padding: 55px 5%;
+    }
+
+    .application-heading h2 {
+        font-size: 29px;
+    }
+
+    .routine-section {
+        gap: 25px;
+    }
+
+    .routine-list div {
+        font-size: 12px;
+    }
+}
+
+.show-password {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 20px;
+}
+
+.show-password input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.show-password label {
+    display: inline;
+    margin: 0;
+    cursor: pointer;
+}
